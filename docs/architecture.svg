@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="623" height="1040" viewBox="0 0 623 1040" role="img" aria-labelledby="title description">
+  <title id="title">Muse Glimmer LaTeX OCR · Architecture and data flow</title>
+  <desc id="description">Labeled formula images → Deduplicate and split. Deduplicate and split → Training images. Deduplicate and split → Held-out images. Held-out images → Base model predictions. Training images → Response-only LoRA training. Response-only LoRA training → Saved adapter. Saved adapter → Fine-tuned predictions. Held-out images → Fine-tuned predictions. Base model predictions → Exact match and character error. Fine-tuned predictions → Exact match and character error. Saved adapter → CLI or Streamlit inference.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-branch" class="glyph"><circle cx="12" cy="8" r="5"/><circle cx="12" cy="40" r="5"/><circle cx="36" cy="8" r="5"/><path d="M12 13v22m24-22c0 21-24 3-24 22"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="i-target" class="glyph"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4" fill="currentColor"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+    <g id="i-wave" class="glyph"><path d="M4 21v6m7-15v24m7-32v40m7-28v16m7-23v30m7-23v16m6-11v6" stroke-width="4"/></g>
+  </defs>
+  <rect x="1" y="1" width="621" height="1038" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M345.04,68.3 C345.04,77.85 345.04,88.44 345.04,98.66" class="edge-bg"/><path d="M345.04,68.3 C345.04,77.85 345.04,88.44 345.04,98.66" class="edge"/><polygon class="arrow" points="348.64,98.48 345.04,108.78 341.43,98.48"/></g>
+    <g class="gray"><path d="M322.83,181.29 C315.96,191.61 308.26,203.15 300.95,214.12" class="edge-bg"/><path d="M322.83,181.29 C315.96,191.61 308.26,203.15 300.95,214.12" class="edge"/><polygon class="arrow" points="304.12,215.86 295.41,222.43 298.12,211.86"/></g>
+    <g class="gray"><path d="M368.72,181.16 C377.26,194.53 386.21,210.44 392.04,225.99 434.96,340.58 450.74,485.11 456.26,558.51" class="edge-bg"/><path d="M368.72,181.16 C377.26,194.53 386.21,210.44 392.04,225.99 434.96,340.58 450.74,485.11 456.26,558.51" class="edge"/><polygon class="arrow" points="459.85,558.18 456.98,568.71 452.66,558.69"/></g>
+    <g class="gray"><path d="M430.12,641.04 C395.95,680.08 339.01,745.16 301.24,788.32" class="edge-bg"/><path d="M430.12,641.04 C395.95,680.08 339.01,745.16 301.24,788.32" class="edge"/><polygon class="arrow" points="304.16,790.45 294.67,795.83 298.74,785.7"/></g>
+    <g class="gray"><path d="M259.47,294.25 C256.06,304.05 252.25,314.99 248.56,325.6" class="edge-bg"/><path d="M259.47,294.25 C256.06,304.05 252.25,314.99 248.56,325.6" class="edge"/><polygon class="arrow" points="252.07,326.5 245.28,335.05 245.26,324.13"/></g>
+    <g class="gray"><path d="M212.21,415.33 C207.08,425.49 201.47,436.62 196.13,447.19" class="edge-bg"/><path d="M212.21,415.33 C207.08,425.49 201.47,436.62 196.13,447.19" class="edge"/><polygon class="arrow" points="199.45,448.63 191.59,456.2 193.01,445.38"/></g>
+    <g class="gray"><path d="M72.26,522.96 C48.51,534.5 26.06,550.62 12.04,572.99 -4.01,598.59 -4.01,615.38 12.04,640.98 21.57,656.19 34.99,668.5 50.07,678.46" class="edge-bg"/><path d="M72.26,522.96 C48.51,534.5 26.06,550.62 12.04,572.99 -4.01,598.59 -4.01,615.38 12.04,640.98 21.57,656.19 34.99,668.5 50.07,678.46" class="edge"/><polygon class="arrow" points="51.59,675.16 58.53,683.58 47.85,681.32"/></g>
+    <g class="gray"><path d="M372.84,641.44 C341.04,653.78 304.77,667.86 271.93,680.6" class="edge-bg"/><path d="M372.84,641.44 C341.04,653.78 304.77,667.86 271.93,680.6" class="edge"/><polygon class="arrow" points="273.63,683.81 262.73,684.17 271.02,677.09"/></g>
+    <g class="gray"><path d="M236.72,867.24 C228.45,877.69 219.15,889.44 210.23,900.71" class="edge-bg"/><path d="M236.72,867.24 C228.45,877.69 219.15,889.44 210.23,900.71" class="edge"/><polygon class="arrow" points="213.15,902.83 203.93,908.67 207.5,898.35"/></g>
+    <g class="gray"><path d="M137.83,754.29 C126.72,767.08 115.84,782.57 110.04,798.98 99.97,827.47 100.42,838.33 110.04,866.98 113.95,878.66 120.27,890 127.4,900.34" class="edge-bg"/><path d="M137.83,754.29 C126.72,767.08 115.84,782.57 110.04,798.98 99.97,827.47 100.42,838.33 110.04,866.98 113.95,878.66 120.27,890 127.4,900.34" class="edge"/><polygon class="arrow" points="130.13,897.97 133.37,908.39 124.34,902.26"/></g>
+    <g class="gray"><path d="M173.04,528.29 C173.04,537.84 173.04,548.44 173.04,558.66" class="edge-bg"/><path d="M173.04,528.29 C173.04,537.84 173.04,548.44 173.04,558.66" class="edge"/><polygon class="arrow" points="176.64,558.47 173.04,568.77 169.43,558.47"/></g>
+    <g class="ink"><rect class="node" x="202.54" y="-0.01" width="285" height="68" rx="14"/><circle class="well" cx="233.54" cy="33.99" r="20"/><use xlink:href="#i-doc" transform="translate(220.34,20.79) scale(.55)"/><text x="366.04" y="39.99" class="main">Labeled formula images</text></g>
+    <g class="blue"><rect class="node" x="215.04" y="112.99" width="260" height="68" rx="14"/><circle class="well" cx="246.04" cy="146.99" r="20"/><use xlink:href="#i-branch" transform="translate(232.84,133.79) scale(.55)"/><text x="366.04" y="152.99" class="main">Deduplicate and split</text></g>
+    <g class="violet"><rect class="node" x="163.54" y="225.99" width="215" height="68" rx="14"/><circle class="well" cx="194.54" cy="259.99" r="20"/><use xlink:href="#i-tune" transform="translate(181.34,246.79) scale(.55)"/><text x="292.04" y="265.99" class="main">Training images</text></g>
+    <g class="blue"><rect class="node" x="348.04" y="572.98" width="222" height="68" rx="14"/><circle class="well" cx="379.04" cy="606.98" r="20"/><use xlink:href="#i-eye" transform="translate(365.84,593.78) scale(.55)"/><text x="480.04" y="612.98" class="main">Held-out images</text></g>
+    <g class="violet"><rect class="node" x="123.54" y="798.98" width="279" height="68" rx="14"/><circle class="well" cx="154.54" cy="832.98" r="20"/><use xlink:href="#i-chip" transform="translate(141.34,819.78) scale(.55)"/><text x="284.04" y="838.98" class="main">Base model predictions</text></g>
+    <g class="violet"><rect class="node" x="103.54" y="338.99" width="255" height="76" rx="14"/><circle class="well" cx="134.54" cy="376.99" r="20"/><use xlink:href="#i-tune" transform="translate(121.34,363.79) scale(.55)"/><text x="252.04" y="371.49" class="main">Response-only LoRA</text><text x="252.04" y="394.49" class="main">training</text></g>
+    <g class="green"><rect class="node" x="72.54" y="459.99" width="201" height="68" rx="14"/><circle class="well" cx="103.54" cy="493.99" r="20"/><use xlink:href="#i-db" transform="translate(90.34,480.79) scale(.55)"/><text x="194.04" y="499.99" class="main">Saved adapter</text></g>
+    <g class="violet"><rect class="node" x="36.54" y="685.98" width="273" height="68" rx="14"/><circle class="well" cx="67.54" cy="719.98" r="20"/><use xlink:href="#i-target" transform="translate(54.34,706.78) scale(.55)"/><text x="194.04" y="725.98" class="main">Fine-tuned predictions</text></g>
+    <g class="green"><rect class="node" x="20.04" y="911.98" width="304" height="76" rx="14"/><circle class="well" cx="51.04" cy="949.98" r="20"/><use xlink:href="#i-check" transform="translate(37.84,936.78) scale(.55)"/><text x="193.04" y="944.48" class="main">Exact match and character</text><text x="193.04" y="967.48" class="main">error</text></g>
+    <g class="green"><rect class="node" x="25.04" y="572.98" width="296" height="68" rx="14"/><circle class="well" cx="56.04" cy="606.98" r="20"/><use xlink:href="#i-wave" transform="translate(42.84,593.78) scale(.55)"/><text x="194.04" y="612.98" class="main">CLI or Streamlit inference</text></g>
+  </g>
+</svg>

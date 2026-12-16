@@ -20,20 +20,7 @@ The CPU smoke run validates data conversion and evaluation with synthetic exampl
 
 `requirements.txt` covers the offline check. `requirements-training.txt` adds the model stack. `requirements-ui.txt` adds Streamlit. Generated data, checkpoints, model weights, and local secrets are excluded by `.gitignore`.
 
-```mermaid
-flowchart TD
-    D["Labeled formula images"] --> S["Deduplicate and split"]
-    S --> T["Training images"]
-    S --> E["Held-out images"]
-    E --> B["Base model predictions"]
-    T --> L["Response-only LoRA training"]
-    L --> A["Saved adapter"]
-    A --> F["Fine-tuned predictions"]
-    E --> F
-    B --> M["Exact match and character error"]
-    F --> M
-    A --> U["CLI or Streamlit inference"]
-```
+![Muse Glimmer LaTeX OCR · Architecture and data flow](docs/architecture.svg)
 
 ## Run the offline check
 
@@ -43,7 +30,7 @@ Python 3.11 or newer:
 python -m venv .venv
 # Linux / WSL / macOS:
 source .venv/bin/activate
-# Windows PowerShell alternative: .venv\Scripts\Activate.ps1
+# Windows PowerShell alternative: .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python demo.py
 python -m unittest -v
